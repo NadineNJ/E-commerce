@@ -1,0 +1,43 @@
+.popular {
+  padding: 70px 80px;
+  text-align: center;
+}
+
+.popular h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #171717;
+  letter-spacing: 2px;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.popular hr {
+  width: 180px;
+  height: 4px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff007a, #ffca2c);
+  border: none;
+  margin: 14px auto 40px;
+  animation: fadeInUp 0.6s 0.1s ease both;
+}
+
+.popular-item {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* stagger each card */
+.popular-item .item:nth-child(1) { animation-delay: 0.05s; }
+.popular-item .item:nth-child(2) { animation-delay: 0.15s; }
+.popular-item .item:nth-child(3) { animation-delay: 0.25s; }
+.popular-item .item:nth-child(4) { animation-delay: 0.35s; }
+
+@media (max-width: 900px) {
+  .popular { padding: 40px 30px; }
+  .popular-item { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 500px) {
+  .popular-item { grid-template-columns: 1fr; }
+}

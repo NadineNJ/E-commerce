@@ -1,0 +1,127 @@
+.offers {
+  display: flex;
+  align-items: center;
+  margin: 0 80px 20px;
+  padding: 60px 80px;
+  background: linear-gradient(135deg, #fde1ff 0%, #e1ffea44 100%);
+  border-radius: 24px;
+  gap: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* subtle animated gradient orb */
+.offers::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,0,122,0.12), transparent 70%);
+  top: -60px;
+  right: 30%;
+  animation: pulse-orb 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-orb {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%       { transform: scale(1.4); opacity: 1; }
+}
+
+.offers-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeInLeft 0.7s ease both;
+}
+
+.offers-left h1 {
+  font-size: 44px;
+  font-weight: 800;
+  color: #171717;
+  line-height: 1.1;
+}
+
+.offers-left p {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.offers-left button {
+  width: 180px;
+  padding: 14px 0;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ff007a, #ffca2c);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.offers-left button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background-size: 200%;
+  animation: shimmer 2s linear infinite;
+}
+
+.offers-left button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 0, 122, 0.4);
+}
+
+.offers-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeInRight 0.7s 0.2s ease both;
+}
+
+.offers-right img {
+  max-width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  animation: float 5s ease-in-out infinite;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+}
+
+@media (max-width: 900px) {
+  .offers {
+    flex-direction: column;
+    margin: 0 20px 20px;
+    padding: 40px 30px;
+    text-align: center;
+  }
+  .offers-left h1 { font-size: 30px; }
+  .offers-left button { width: 100%; }
+  .offers-right { justify-content: center; }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
